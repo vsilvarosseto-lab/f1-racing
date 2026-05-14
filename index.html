@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Racing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- UI Overlay -->
+    <div id="ui-container">
+        <!-- Main Menu -->
+        <div id="main-menu" class="fullscreen-menu">
+            <div class="menu-left">
+                <h1 class="ea-title">F1 RACING<br><span>2026</span></h1>
+                <div class="menu-options-vertical">
+                    <button class="btn-text active" onclick="showTeamSelection('career')">MODO CARREIRA</button>
+                    <button class="btn-text" onclick="showTeamSelection('training')">F1 WORLD</button>
+                    <button class="btn-text" onclick="alert('Multiplayer em breve!')">MULTIPLAYER LOCAL</button>
+                    <button class="btn-text" onclick="alert('Opções em breve!')">OPÇÕES</button>
+                </div>
+            </div>
+            <div class="menu-right">
+                <div class="hero-graphic">
+                    <div class="hero-text">TEMPORADA 2026</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Selection Menu (Hidden initially) -->
+        <div id="team-menu" class="fullscreen-menu hidden">
+            <div class="team-header">
+                <h2 class="menu-subtitle">SELECT TEAM</h2>
+            </div>
+            <div class="team-grid" id="team-list-container">
+                <!-- Populated via JS -->
+            </div>
+            <button class="btn-text back-btn" onclick="backToMainMenu()">VOLTAR</button>
+        </div>
+
+        <!-- Track Selection Menu (Hidden initially) -->
+        <div id="track-menu" class="fullscreen-menu hidden">
+            <div class="menu-left">
+                <div class="track-header-compact">
+                    <h2 class="menu-subtitle">SELECT TRACK</h2>
+                </div>
+                <div class="team-grid">
+                    <div class="track-card" onclick="startGame(0)">
+                        <h3>Mônaco</h3>
+                        <p>Monte Carlo</p>
+                    </div>
+                    <div class="track-card" onclick="startGame(1)">
+                        <h3>Monza</h3>
+                        <p>Itália</p>
+                    </div>
+                    <div class="track-card" onclick="startGame(2)">
+                        <h3>Spa</h3>
+                        <p>Bélgica</p>
+                    </div>
+                    <div class="track-card" onclick="startGame(3)">
+                        <h3>Silverstone</h3>
+                        <p>Reino Unido</p>
+                    </div>
+                    <div class="track-card" onclick="startGame(4)">
+                        <h3>Suzuka</h3>
+                        <p>Japão</p>
+                    </div>
+                    <div class="track-card" onclick="startGame(5)">
+                        <h3>Interlagos</h3>
+                        <p>Brasil</p>
+                    </div>
+                    <div class="track-card" onclick="startGame(6)">
+                        <h3>Baku</h3>
+                        <p>Azerbaijão</p>
+                    </div>
+                </div>
+                <button class="btn-text back-btn" onclick="document.getElementById('track-menu').classList.add('hidden'); document.getElementById('team-menu').classList.remove('hidden');">VOLTAR EQUIPES</button>
+            </div>
+            <div class="menu-right">
+                <div class="legends-graphic"></div>
+            </div>
+        </div>
+
+        <!-- HUD (Hidden initially) -->
+        <div id="hud" class="hidden">
+            <div class="hud-top">
+                <div class="lap-info glass-panel-small">
+                    <span>VOLTA</span>
+                    <span id="lap-count">1/3</span>
+                </div>
+                <div class="pos-info glass-panel-small">
+                    <span>POS</span>
+                    <span id="pos-count">1/20</span>
+                </div>
+            </div>
+            <div class="hud-bottom">
+                <div class="f1-hud glass-panel-small">
+                    <div class="rpm-bar">
+                        <div class="rpm-fill" id="rpm-fill"></div>
+                    </div>
+                    <div class="speed-container">
+                        <span id="gear-value" class="gear">1</span>
+                        <div class="speed-info">
+                            <span id="speed-value">0</span>
+                            <span class="unit">KM/H</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WebGL Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Load Three.js globally so the game can run directly from file:/// without a server -->
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap');
+
+:root {
+    --color-bg: #0a0a0a;
+    --color-primary: #e10600; /* F1 Red */
+    --color-silver: #a6a6a6;
+    --color-dark: #121212;
+    --color-text: #ffffff;
+    --glass-bg: rgba(18, 18, 18, 0.75);
+    --glass-border: rgba(166, 166, 166, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+    user-select: none;
+}
+
+@keyframes bgDrift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body {
+    background: linear-gradient(-45deg, #050505, #1a0505, #00001a, #0a0a0a);
+    background-size: 400% 400%;
+    animation: bgDrift 15s ease infinite;
+    color: var(--color-text);
+    overflow: hidden;
+}
+
+#game-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+}
+
+#ui-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 10;
+    pointer-events: none; /* Let clicks pass through to canvas if needed */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Fullscreen Menu (EA Style) */
+.fullscreen-menu {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    background: radial-gradient(circle at bottom right, #3b0066 0%, #000 70%); /* Fallback */
+    pointer-events: auto;
+    z-index: 20;
+}
+
+#team-menu {
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('teams_bg.png') center/cover no-repeat;
+}
+
+#track-menu {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.5)), url('tracks_bg.png') center/cover no-repeat;
+}
+
+.menu-left {
+    width: 40%;
+    padding: 100px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    background: linear-gradient(90deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.6) 100%);
+    backdrop-filter: blur(20px);
+}
+
+.menu-right {
+    width: 60%;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes heroZoom {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.hero-graphic {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 40%),
+                linear-gradient(45deg, rgba(225, 6, 0, 0.3), transparent),
+                url('season_bg.png') center/cover no-repeat;
+    display: flex;
+    align-items: flex-end;
+    padding: 60px;
+    animation: heroZoom 20s ease-in-out infinite;
+    z-index: 1;
+}
+
+.hero-text {
+    font-size: 5rem;
+    font-weight: 900;
+    color: white;
+    text-transform: uppercase;
+    transform: skewX(-10deg);
+    text-shadow: 0 0 20px rgba(0,0,0,0.9), 0 0 40px rgba(225, 6, 0, 0.5);
+    z-index: 5;
+}
+
+.ea-title {
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 5px;
+    margin-bottom: 50px;
+}
+
+.ea-title span {
+    font-size: 4rem;
+    font-weight: 900;
+    color: white;
+    display: block;
+}
+
+.menu-options-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn-text {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: left;
+    padding: 15px 20px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    border-left: 4px solid transparent;
+    font-family: 'Outfit', sans-serif;
+}
+
+.btn-text:hover, .btn-text.active {
+    color: #fff;
+    border-left: 4px solid #fff;
+    background: linear-gradient(90deg, rgba(255,255,255,0.1), transparent);
+}
+
+.back-btn {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    font-size: 1.2rem;
+}
+
+/* Team Selection Grid */
+.team-header {
+    position: absolute;
+    top: 50px;
+    width: 100%;
+    text-align: center;
+}
+
+/* Main Menu Background */
+#main-menu {
+    background: 
+        linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 40%, transparent 100%),
+        url('file:///C:/Users/lucas/.gemini/antigravity/brain/7caa9f4a-8869-44b8-b952-3e9bce51b643/f1_lobby_poster_1778368111617.png') center/cover;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 100px 50px;
+    width: 95%;
+    margin: auto;
+    overflow-y: auto;
+    max-height: 80vh;
+}
+
+.team-card {
+    background: rgba(20, 20, 20, 0.95);
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+    border: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.team-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    border-color: var(--color-primary);
+}
+
+.team-image {
+    width: 100%;
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.team-info {
+    padding: 20px;
+    text-align: left;
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,0.8));
+}
+
+.team-info h3 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.team-info p {
+    color: var(--color-silver);
+    font-size: 0.9rem;
+}
+
+.glass-panel-small {
+    background: rgba(0, 0, 0, 0.85);
+    border-top: 3px solid var(--color-primary);
+    padding: 15px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* HUD */
+#hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Generic Hidden Class */
+.hidden {
+    display: none !important;
+}
+
+.hud-top {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    right: 30px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.lap-info span:first-child, .pos-info span:first-child {
+    font-size: 0.8rem;
+    color: var(--color-silver);
+    letter-spacing: 1px;
+}
+
+.lap-info span:last-child, .pos-info span:last-child {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--color-text);
+}
+
+.hud-bottom {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+}
+
+/* F1 TV Broadcast HUD */
+.f1-hud {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.9);
+    border-top: 4px solid var(--color-primary);
+    padding: 20px 40px;
+    clip-path: polygon(15px 0, 100% 0, 100% 100%, 0 100%);
+    gap: 15px; /* Space between RPM bar and Speed info */
+}
+
+.rpm-bar {
+    width: 300px;
+    height: 14px;
+    background: #333;
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+}
+
+.rpm-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00ff00 0%, #00ff00 60%, #ffff00 80%, #ff0000 90%, #9900cc 100%);
+    transition: width 0.05s linear;
+}
+
+.speed-container {
+    display: flex;
+    align-items: center; /* Vertical alignment */
+    justify-content: center;
+    gap: 25px;
+}
+
+.gear {
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--color-primary);
+    line-height: 1;
+    display: flex;
+    align-items: center;
+}
+
+.speed-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+#speed-value {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--color-text);
+    line-height: 1;
+}
+
+.unit {
+    font-size: 1rem;
+    color: var(--color-silver);
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+/* Track Selection UI */
+#track-menu .menu-left {
+    background: linear-gradient(90deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.8) 100%);
+    backdrop-filter: blur(30px);
+}
+
+#track-menu .team-grid {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    max-height: 65vh;
+}
+
+.track-header-compact {
+    margin-bottom: 20px;
+    text-align: left;
+    padding-left: 20px;
+}
+
+.legends-graphic {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.1) 50%, rgba(0,0,0,0.8) 100%),
+                url('legends.png') center/cover no-repeat;
+    animation: heroZoom 25s ease-in-out infinite;
+    z-index: 1;
+}
+
+.menu-subtitle {
+    font-size: 2rem;
+    color: var(--color-text);
+    margin-bottom: 30px;
+    letter-spacing: 1.5px;
+}
+
+
+.track-card {
+    background: rgba(20, 20, 20, 0.95);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 15px;
+    padding: 30px 20px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 150px;
+}
+
+.track-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; width: 0; height: 3px;
+    background: var(--color-primary);
+    transition: width 0.3s;
+}
+
+.track-card:hover::after {
+    width: 100%;
+}
+
+.track-card:hover {
+    background: rgba(30, 30, 30, 0.95);
+    transform: translateY(-5px);
+    border-color: rgba(255,255,255,0.2);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.track-card h3 {
+    color: #fff;
+    margin-bottom: 5px;
+    font-size: 1.6rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.track-card p {
+    color: var(--color-silver);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
